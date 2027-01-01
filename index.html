@@ -8,10 +8,14 @@
 <body>
 <div id="ld">Loading...</div>
 <script>
-fetch("index.html").then(function(r){return r.text()}).then(function(t){
-  var html = new TextDecoder("utf-8").decode(Uint8Array.from(atob(t.replace(/\s+/g,"")), function(c){return c.charCodeAt(0)}));
-  document.open(); document.write(html); document.close();
-}).catch(function(){var e=document.getElementById("ld"); if(e) e.textContent="Load failed, please refresh";});
+var SRC=["https://raw.githubusercontent.com/abdullahshaaban77/epidemiology-quiz/78e76f5fcf007b472dd8ecd325eaeecfd9278d89/index.html","https://cdn.jsdelivr.net/gh/abdullahshaaban77/epidemiology-quiz@78e76f5fcf007b472dd8ecd325eaeecfd9278d89/index.html"];
+(function next(i){
+  if(i>=SRC.length){var e=document.getElementById("ld");if(e)e.textContent="Load failed, please refresh";return;}
+  fetch(SRC[i]).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+    var html=new TextDecoder("utf-8").decode(Uint8Array.from(atob(t.replace(/\s+/g,"")),function(c){return c.charCodeAt(0)}));
+    document.open();document.write(html);document.close();
+  }).catch(function(){next(i+1)});
+})(0);
 </script>
 </body>
 </html>
